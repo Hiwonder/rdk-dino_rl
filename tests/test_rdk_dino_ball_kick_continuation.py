@@ -30,6 +30,7 @@ from mjlab_microduck.rdk_dino.robot.rdk_dino_contact import (
     SHELL_GROUND_CONTACT_GEOMS,
     foot_collision_geom_names,
 )
+from mjlab_microduck.rdk_dino.tasks.contact_budget import MIN_SIM_NCONMAX
 from mjlab_microduck.rdk_dino.tasks.ball_kick_continuation import (
     CONTINUATION_CONTACT_SENSOR_MAXMATCH,
     CONTINUATION_SIM_NCONMAX,
@@ -110,7 +111,7 @@ def test_ball_kick_continuation_applies_70stp_fixes_without_mutating_baseline(fo
         RECIPE_BASE_HEIGHT + 0.005,
     )
     assert base_cfg.rewards["height_stand"].params["target_height"] == RECIPE_BASE_HEIGHT
-    assert base_cfg.sim.nconmax == 50
+    assert base_cfg.sim.nconmax == MIN_SIM_NCONMAX
 
     cfg, agent = load_env_cfg(task_id, play=False), load_rl_cfg(task_id)
     actor_terms = tuple(cfg.observations["actor"].terms)
